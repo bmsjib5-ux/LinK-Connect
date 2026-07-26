@@ -1,0 +1,904 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BMS Dashboard Links</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f4f7fb;
+      --panel: #ffffff;
+      --text: #172033;
+      --muted: #667085;
+      --line: #dbe4ef;
+      --brand: #1167b1;
+      --brand-strong: #0a4f8e;
+      --accent: #0f9f8f;
+      --warm: #f07b52;
+      --ok: #12805c;
+      --warn: #a15c07;
+      --error: #b42318;
+      --shadow: 0 18px 45px rgba(23, 32, 51, 0.1);
+      --soft-shadow: 0 8px 24px rgba(23, 32, 51, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        linear-gradient(145deg, rgba(17, 103, 177, 0.13), rgba(15, 159, 143, 0.08) 42%, rgba(240, 123, 82, 0.08)),
+        linear-gradient(180deg, #ffffff, rgba(255, 255, 255, 0) 360px),
+        var(--bg);
+      color: var(--text);
+      font-family: Arial, "Tahoma", sans-serif;
+      line-height: 1.5;
+    }
+
+    .shell {
+      width: min(1160px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 34px 0 52px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: flex-start;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      margin: 8px 0 0;
+      color: var(--muted);
+      max-width: 680px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      color: var(--brand-strong);
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 22px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--brand), var(--accent), var(--warm));
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 34px;
+      padding: 7px 13px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--muted);
+      font-size: 14px;
+      white-space: nowrap;
+      box-shadow: var(--soft-shadow);
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--warn);
+    }
+
+    .status-pill.connected .status-dot {
+      background: var(--ok);
+    }
+
+    .status-pill.error .status-dot {
+      background: var(--error);
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .session-panel {
+      position: relative;
+      overflow: hidden;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .session-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 4px;
+      background: linear-gradient(90deg, var(--brand), var(--accent), var(--warm));
+    }
+
+    .session-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    input {
+      width: 100%;
+      min-height: 42px;
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fbfdff;
+      color: var(--text);
+      font: inherit;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(18, 103, 177, 0.14);
+    }
+
+    button,
+    .button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 42px;
+      padding: 9px 14px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      background: linear-gradient(135deg, var(--brand), var(--brand-strong));
+      color: white;
+      font: inherit;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+    }
+
+    button:hover,
+    .button:hover {
+      background: linear-gradient(135deg, var(--brand-strong), #073e71);
+      box-shadow: 0 10px 22px rgba(17, 103, 177, 0.2);
+      transform: translateY(-1px);
+    }
+
+    button.secondary {
+      background: #fff;
+      border-color: var(--line);
+      color: var(--text);
+    }
+
+    button.secondary:hover {
+      background: #f2f5f9;
+    }
+
+    button:disabled {
+      cursor: wait;
+      opacity: 0.65;
+    }
+
+    .user-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .patient-line {
+      display: none;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .patient-line.show {
+      display: flex;
+    }
+
+    .patient-chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 4px 10px;
+      border: 1px solid rgba(17, 103, 177, 0.16);
+      border-radius: 999px;
+      background: #eef7ff;
+      color: var(--brand-strong);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .message {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    .message.show {
+      display: block;
+    }
+
+    .message.info {
+      background: #eaf4ff;
+      color: #174c7e;
+    }
+
+    .message.error {
+      background: #fff0ee;
+      color: var(--error);
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin: 24px 0 14px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    .toolbar-title {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .count {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .view-toggle {
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.78);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .view-toggle button {
+      min-height: 34px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--muted);
+      box-shadow: none;
+      transform: none;
+    }
+
+    .view-toggle button:hover {
+      background: #eef5fb;
+      color: var(--brand-strong);
+      box-shadow: none;
+      transform: none;
+    }
+
+    .view-toggle button.active {
+      background: var(--text);
+      color: #fff;
+    }
+
+    .dashboard-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .dashboard-list.card-view {
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+
+    .dashboard-list.list-view {
+      grid-template-columns: 1fr;
+    }
+
+    .dashboard-card {
+      display: flex;
+      position: relative;
+      overflow: hidden;
+      gap: 16px;
+      align-items: flex-start;
+      padding: 18px;
+      min-height: 154px;
+      transition: border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .dashboard-card:hover {
+      border-color: rgba(17, 103, 177, 0.28);
+      box-shadow: 0 18px 40px rgba(23, 32, 51, 0.13);
+      transform: translateY(-2px);
+    }
+
+    .dashboard-list.card-view .dashboard-card {
+      flex-direction: column;
+    }
+
+    .dashboard-card::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 3px;
+      background: linear-gradient(90deg, rgba(17, 103, 177, 0), rgba(15, 159, 143, 0.65), rgba(240, 123, 82, 0));
+      opacity: 0;
+      transition: opacity 0.16s ease;
+    }
+
+    .dashboard-card:hover::after {
+      opacity: 1;
+    }
+
+    .dashboard-list.list-view .dashboard-card {
+      align-items: center;
+      flex-direction: row;
+      min-height: 86px;
+      padding: 14px 16px;
+    }
+
+    .dashboard-icon {
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, rgba(17, 103, 177, 0.14), rgba(15, 159, 143, 0.13));
+      color: var(--brand-strong);
+      font-weight: 800;
+    }
+
+    .dashboard-content {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .dashboard-actions {
+      display: flex;
+      flex: 0 0 auto;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .dashboard-list.card-view .dashboard-actions {
+      width: 100%;
+      justify-content: flex-start;
+      margin-top: auto;
+    }
+
+    .dashboard-title {
+      margin: 0 0 4px;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .dashboard-url {
+      overflow-wrap: anywhere;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #edf7f3;
+      color: var(--ok);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .badge::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: currentColor;
+    }
+
+    .ghost-button {
+      background: #fff;
+      border-color: var(--line);
+      color: var(--brand-strong);
+    }
+
+    .ghost-button:hover {
+      background: #eef5fb;
+      color: var(--brand-strong);
+    }
+
+    .empty {
+      padding: 28px 18px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 720px) {
+      header,
+      .toolbar,
+      .dashboard-card {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      header {
+        display: block;
+      }
+
+      .status-pill {
+        margin-top: 14px;
+      }
+
+      .session-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .dashboard-card {
+        min-height: auto;
+      }
+
+      .dashboard-list.card-view {
+        grid-template-columns: 1fr;
+      }
+
+      .dashboard-actions {
+        justify-content: stretch;
+      }
+
+      .button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div>
+        <div class="eyebrow">BMS Link Portal</div>
+        <h1>BMS Dashboard Links</h1>
+        <p class="subtitle">เชื่อมต่อด้วย bms-session-id และดึงรายการ Dashboard URL จากฐานข้อมูลโรงพยาบาล</p>
+      </div>
+      <div id="statusPill" class="status-pill">
+        <span class="status-dot"></span>
+        <span id="statusText">ยังไม่เชื่อมต่อ</span>
+      </div>
+    </header>
+
+    <section class="panel session-panel" aria-label="BMS session connection">
+      <div class="session-grid">
+        <div>
+          <label for="sessionInput">bms-session-id</label>
+          <input id="sessionInput" type="text" autocomplete="off" placeholder="วาง Session ID ที่นี่">
+        </div>
+        <button id="connectBtn" type="button">เชื่อมต่อ</button>
+        <button id="disconnectBtn" class="secondary" type="button">ล้าง Session</button>
+      </div>
+      <div id="userLine" class="user-line"></div>
+      <div id="patientLine" class="patient-line"></div>
+      <div id="message" class="message"></div>
+    </section>
+
+    <div class="toolbar">
+      <div class="toolbar-title">
+        <h2>รายการ Dashboard</h2>
+        <span id="resultCount" class="count">0 รายการ</span>
+      </div>
+      <div class="view-toggle" aria-label="เปลี่ยนรูปแบบการแสดงผล">
+        <button id="cardViewBtn" class="active" type="button" aria-pressed="true">Card</button>
+        <button id="listViewBtn" type="button" aria-pressed="false">List</button>
+      </div>
+    </div>
+
+    <section id="dashboardList" class="dashboard-list card-view" aria-live="polite">
+      <div class="panel empty">กรุณาเชื่อมต่อ session เพื่อโหลดข้อมูล</div>
+    </section>
+  </main>
+
+  <script>
+    const PASTE_JSON_URL = "https://hosxp.net/phapi/PasteJSON";
+    const COOKIE_NAME = "bms-session-id";
+    const APP_NAME = "BMS.Dashboard.Index";
+    const DASHBOARD_SQL = `
+      SELECT dashboard_url_settings.dashboard_url,
+             dashboard_url_settings.dashboard_description,
+             dashboard_url_settings.auto_link_url
+        FROM dashboard_url_settings
+    `;
+
+    const elements = {
+      sessionInput: document.getElementById("sessionInput"),
+      connectBtn: document.getElementById("connectBtn"),
+      disconnectBtn: document.getElementById("disconnectBtn"),
+      statusPill: document.getElementById("statusPill"),
+      statusText: document.getElementById("statusText"),
+      userLine: document.getElementById("userLine"),
+      patientLine: document.getElementById("patientLine"),
+      message: document.getElementById("message"),
+      dashboardList: document.getElementById("dashboardList"),
+      resultCount: document.getElementById("resultCount"),
+      cardViewBtn: document.getElementById("cardViewBtn"),
+      listViewBtn: document.getElementById("listViewBtn")
+    };
+
+    let currentSession = null;
+    let connectionConfig = null;
+    let currentRows = [];
+    let viewMode = localStorage.getItem("dashboard-view-mode") === "list" ? "list" : "card";
+    let patientParams = { hn: "", vn: "" };
+
+    function setStatus(text, type) {
+      elements.statusText.textContent = text;
+      elements.statusPill.classList.toggle("connected", type === "connected");
+      elements.statusPill.classList.toggle("error", type === "error");
+    }
+
+    function setMessage(text, type = "info") {
+      elements.message.textContent = text;
+      elements.message.className = `message ${type} ${text ? "show" : ""}`;
+    }
+
+    function setBusy(isBusy) {
+      elements.connectBtn.disabled = isBusy;
+      elements.disconnectBtn.disabled = isBusy;
+      elements.connectBtn.textContent = isBusy ? "กำลังเชื่อมต่อ..." : "เชื่อมต่อ";
+    }
+
+    function setViewMode(mode) {
+      viewMode = mode === "list" ? "list" : "card";
+      localStorage.setItem("dashboard-view-mode", viewMode);
+      elements.cardViewBtn.classList.toggle("active", viewMode === "card");
+      elements.listViewBtn.classList.toggle("active", viewMode === "list");
+      elements.cardViewBtn.setAttribute("aria-pressed", String(viewMode === "card"));
+      elements.listViewBtn.setAttribute("aria-pressed", String(viewMode === "list"));
+      elements.dashboardList.classList.toggle("card-view", viewMode === "card");
+      elements.dashboardList.classList.toggle("list-view", viewMode === "list");
+    }
+
+    function setSessionCookie(sessionId) {
+      const expires = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toUTCString();
+      const secure = location.protocol === "https:" ? "; Secure" : "";
+      document.cookie = `${COOKIE_NAME}=${encodeURIComponent(sessionId)}; expires=${expires}; path=/; SameSite=Lax${secure}`;
+    }
+
+    function getSessionCookie() {
+      const cookie = document.cookie
+        .split("; ")
+        .find((row) => row.startsWith(`${COOKIE_NAME}=`));
+      return cookie ? cookie.slice(COOKIE_NAME.length + 1) : "";
+    }
+
+    function removeSessionCookie() {
+      document.cookie = `${COOKIE_NAME}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; SameSite=Lax`;
+    }
+
+    function getSessionFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      return params.get("bms-session-id");
+    }
+
+    function getUrlParamInsensitive(name) {
+      const target = name.toLowerCase();
+      const params = new URLSearchParams(window.location.search);
+      for (const [key, value] of params.entries()) {
+        if (key.toLowerCase() === target) return value;
+      }
+      return "";
+    }
+
+    function readPatientParamsFromUrl() {
+      patientParams = {
+        hn: getUrlParamInsensitive("HN").trim(),
+        vn: getUrlParamInsensitive("VN").trim()
+      };
+      renderPatientParams();
+    }
+
+    function cleanSessionFromUrl() {
+      const url = new URL(window.location.href);
+      if (!url.searchParams.has("bms-session-id")) return;
+      url.searchParams.delete("bms-session-id");
+      window.history.replaceState({}, document.title, url.toString());
+    }
+
+    function minifySql(sql) {
+      return sql
+        .replace(/--.*$/gm, "")
+        .replace(/\/\*[\s\S]*?\*\//g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function normalizeApiUrl(apiUrl) {
+      return String(apiUrl || "").replace(/\/+$/, "");
+    }
+
+    function extractConnectionConfig(sessionData) {
+      const result = sessionData?.result || {};
+      const keyValue = result.key_value || {};
+      const userInfo = result.user_info || {};
+      const apiUrl = keyValue["hosxp.api_url"] || userInfo["hosxp.api_url"] || userInfo.bms_url;
+      const apiAuthKey = keyValue["hosxp.api_auth_key"] || userInfo["hosxp.api_auth_key"] || userInfo.bms_session_code;
+
+      if (!apiUrl || !apiAuthKey) {
+        throw new Error("ไม่พบ hosxp.api_url หรือ hosxp.api_auth_key จาก session นี้");
+      }
+
+      return {
+        apiUrl: normalizeApiUrl(apiUrl),
+        apiAuthKey,
+        userInfo
+      };
+    }
+
+    async function retrieveBmsSession(sessionId) {
+      const url = `${PASTE_JSON_URL}?Action=GET&code=${encodeURIComponent(sessionId)}`;
+      const response = await fetch(url, { headers: { Accept: "application/json" } });
+      if (!response.ok) {
+        throw new Error(`ตรวจสอบ session ไม่สำเร็จ (${response.status})`);
+      }
+
+      const data = await response.json();
+      if (data.MessageCode !== 200) {
+        throw new Error(data.Message || "Session หมดอายุหรือไม่ถูกต้อง");
+      }
+
+      return data;
+    }
+
+    async function executeSqlViaApi(sql, config) {
+      const query = encodeURIComponent(minifySql(sql));
+      const app = encodeURIComponent(APP_NAME);
+      const url = `${config.apiUrl}/api/sql?sql=${query}&app=${app}`;
+      const response = await fetch(url, {
+        headers: {
+          Accept: "application/json",
+          Authorization: `Bearer ${config.apiAuthKey}`
+        }
+      });
+
+      if (!response.ok) {
+        throw new Error(`ดึงข้อมูลไม่สำเร็จ (${response.status})`);
+      }
+
+      const data = await response.json();
+      if (data.MessageCode && data.MessageCode !== 200) {
+        throw new Error(data.Message || "API ส่งผลลัพธ์ไม่สำเร็จ");
+      }
+
+      return Array.isArray(data.data) ? data.data : [];
+    }
+
+    function renderUserInfo(userInfo) {
+      const details = [];
+      if (userInfo?.name) details.push(`ผู้ใช้: ${userInfo.name}`);
+      if (userInfo?.location) details.push(`หน่วยงาน: ${userInfo.location}`);
+      if (userInfo?.doctor_code) details.push(`รหัสแพทย์: ${userInfo.doctor_code}`);
+      elements.userLine.textContent = details.join(" | ");
+    }
+
+    function renderPatientParams() {
+      const chips = [];
+      if (patientParams.hn) chips.push(`<span class="patient-chip">HN: ${escapeHtml(patientParams.hn)}</span>`);
+      if (patientParams.vn) chips.push(`<span class="patient-chip">VN: ${escapeHtml(patientParams.vn)}</span>`);
+      elements.patientLine.innerHTML = chips.join("");
+      elements.patientLine.classList.toggle("show", chips.length > 0);
+    }
+
+    function applyLinkParamsToUrl(value) {
+      let url = String(value || "").trim();
+      if (!url) return "";
+
+      if (currentSession) {
+        url = url.replace(/\{\{BMS_SESSION_ID\}\}|\{BMS_SESSION_ID\}|\[BMS_SESSION_ID\]/gi, encodeURIComponent(currentSession));
+        url = url.replace(/\{\{BMS-SESSION-ID\}\}|\{BMS-SESSION-ID\}|\[BMS-SESSION-ID\]/gi, encodeURIComponent(currentSession));
+      }
+      if (patientParams.hn) url = url.replace(/\{\{HN\}\}|\{HN\}|\[HN\]/gi, encodeURIComponent(patientParams.hn));
+      if (patientParams.vn) url = url.replace(/\{\{VN\}\}|\{VN\}|\[VN\]/gi, encodeURIComponent(patientParams.vn));
+
+      try {
+        const parsed = new URL(url);
+        if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return "";
+        if (currentSession) parsed.searchParams.set("bms-session-id", currentSession);
+        if (patientParams.hn) parsed.searchParams.set("HN", patientParams.hn);
+        if (patientParams.vn) parsed.searchParams.set("VN", patientParams.vn);
+        return parsed.toString();
+      } catch {
+        return "";
+      }
+    }
+
+    function isAutoLinkEnabled(value) {
+      return String(value || "").trim().toUpperCase() === "Y";
+    }
+
+    function getAutoDashboardLink(rows) {
+      const autoRow = rows.find((row) => isAutoLinkEnabled(row.auto_link_url));
+      return autoRow ? applyLinkParamsToUrl(autoRow.dashboard_url) : "";
+    }
+
+    function renderDashboards(rows) {
+      currentRows = rows;
+      elements.resultCount.textContent = `${rows.length} รายการ`;
+      setViewMode(viewMode);
+
+      if (!rows.length) {
+        elements.dashboardList.innerHTML = '<div class="panel empty">ไม่พบรายการ Dashboard</div>';
+        return;
+      }
+
+      elements.dashboardList.innerHTML = rows.map((row) => {
+        const dashboardLink = applyLinkParamsToUrl(row.dashboard_url);
+        const autoEnabled = isAutoLinkEnabled(row.auto_link_url);
+        const description = row.dashboard_description || "Dashboard";
+        const displayUrl = row.dashboard_url || "";
+        const safeUrl = escapeHtml(displayUrl);
+        const safeDashboardUrl = escapeHtml(dashboardLink);
+        const safeDescription = escapeHtml(description);
+        const initial = escapeHtml(description.trim().charAt(0).toUpperCase() || "D");
+
+        return `
+          <article class="panel dashboard-card">
+            <div class="dashboard-icon">${initial}</div>
+            <div class="dashboard-content">
+              <p class="dashboard-title">${safeDescription}</p>
+              <div class="dashboard-url">${safeUrl || "ไม่มี URL"}</div>
+              ${autoEnabled ? '<span class="badge">Auto link เปิดอัตโนมัติ</span>' : ""}
+            </div>
+            <div class="dashboard-actions">
+              ${dashboardLink ? `<a class="button ${autoEnabled ? "ghost-button" : ""}" href="${safeDashboardUrl}" target="_blank" rel="noopener noreferrer">เปิด Dashboard</a>` : ""}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function openAutoDashboard(rows) {
+      const autoLink = getAutoDashboardLink(rows);
+      if (!autoLink) return false;
+
+      setMessage("พบ auto_link_url = Y กำลังเปิด Dashboard ในแท็บใหม่...");
+      window.setTimeout(() => {
+        const newTab = window.open(autoLink, "_blank", "noopener,noreferrer");
+        if (!newTab) {
+          setMessage("Browser บล็อกการเปิดแท็บใหม่ กรุณากดปุ่มเปิด Dashboard ด้วยตนเอง", "error");
+        }
+      }, 250);
+      return true;
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    async function connectSession(sessionId) {
+      const cleanSessionId = String(sessionId || "").trim();
+      if (!cleanSessionId) {
+        setMessage("กรุณาระบุ bms-session-id", "error");
+        return;
+      }
+
+      setBusy(true);
+      setStatus("กำลังตรวจสอบ session", "pending");
+      setMessage("");
+      elements.dashboardList.innerHTML = '<div class="panel empty">กำลังโหลดข้อมูล...</div>';
+
+      try {
+        const sessionData = await retrieveBmsSession(cleanSessionId);
+        connectionConfig = extractConnectionConfig(sessionData);
+        currentSession = cleanSessionId;
+        setSessionCookie(cleanSessionId);
+        elements.sessionInput.value = cleanSessionId;
+        renderUserInfo(connectionConfig.userInfo);
+        setStatus("เชื่อมต่อแล้ว", "connected");
+
+        const rows = await executeSqlViaApi(DASHBOARD_SQL, connectionConfig);
+        renderDashboards(rows);
+        if (!openAutoDashboard(rows)) {
+          setMessage("โหลดรายการ Dashboard สำเร็จ");
+        }
+      } catch (error) {
+        currentSession = null;
+        connectionConfig = null;
+        setStatus("เชื่อมต่อไม่สำเร็จ", "error");
+        setMessage(error.message || "เกิดข้อผิดพลาด", "error");
+        elements.dashboardList.innerHTML = '<div class="panel empty">ยังไม่มีข้อมูลให้แสดง</div>';
+        elements.resultCount.textContent = "0 รายการ";
+        currentRows = [];
+      } finally {
+        setBusy(false);
+      }
+    }
+
+    function disconnectSession() {
+      currentSession = null;
+      connectionConfig = null;
+      removeSessionCookie();
+      elements.sessionInput.value = "";
+      elements.userLine.textContent = "";
+      elements.resultCount.textContent = "0 รายการ";
+      elements.dashboardList.innerHTML = '<div class="panel empty">กรุณาเชื่อมต่อ session เพื่อโหลดข้อมูล</div>';
+      currentRows = [];
+      setStatus("ยังไม่เชื่อมต่อ", "pending");
+      setMessage("ล้าง session แล้ว");
+    }
+
+    elements.connectBtn.addEventListener("click", () => connectSession(elements.sessionInput.value));
+    elements.disconnectBtn.addEventListener("click", disconnectSession);
+    elements.cardViewBtn.addEventListener("click", () => setViewMode("card"));
+    elements.listViewBtn.addEventListener("click", () => setViewMode("list"));
+    elements.sessionInput.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") connectSession(elements.sessionInput.value);
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      setViewMode(viewMode);
+      readPatientParamsFromUrl();
+      const urlSession = getSessionFromUrl();
+      const cookieSession = getSessionCookie();
+      const initialSession = urlSession || (cookieSession ? decodeURIComponent(cookieSession) : "");
+
+      if (urlSession) {
+        setSessionCookie(urlSession);
+        cleanSessionFromUrl();
+      }
+
+      if (initialSession) {
+        elements.sessionInput.value = initialSession;
+        connectSession(initialSession);
+      }
+    });
+  </script>
+</body>
+</html>
